@@ -1,0 +1,457 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		200000000000000000000003 /* FocusUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000003 /* FocusUpApp.swift */; };
+		200000000000000000000004 /* CharacterClassModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000004 /* CharacterClassModel.swift */; };
+		200000000000000000000005 /* QuestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000005 /* QuestModel.swift */; };
+		200000000000000000000006 /* ZoneModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000006 /* ZoneModel.swift */; };
+		200000000000000000000007 /* ShopItemModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000007 /* ShopItemModel.swift */; };
+		200000000000000000000008 /* PlayerProgressModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000008 /* PlayerProgressModel.swift */; };
+		200000000000000000000009 /* GameContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000009 /* GameContent.swift */; };
+		20000000000000000000000A /* SwiftDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000A /* SwiftDataManager.swift */; };
+		20000000000000000000000B /* QuestViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000B /* QuestViewModel.swift */; };
+		20000000000000000000000C /* PixelUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000C /* PixelUI.swift */; };
+		20000000000000000000000D /* ForestPathBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000D /* ForestPathBackgroundView.swift */; };
+		20000000000000000000000E /* PixelCharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000E /* PixelCharacterView.swift */; };
+		20000000000000000000000F /* PixelEnemyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000000F /* PixelEnemyView.swift */; };
+		200000000000000000000010 /* RightSideMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000010 /* RightSideMenuView.swift */; };
+		200000000000000000000011 /* QuestSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000011 /* QuestSelectionView.swift */; };
+		200000000000000000000012 /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000012 /* ShopView.swift */; };
+		200000000000000000000013 /* CharacterCustomizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000013 /* CharacterCustomizationView.swift */; };
+		200000000000000000000014 /* InventoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000014 /* InventoryView.swift */; };
+		200000000000000000000015 /* ZoneProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000015 /* ZoneProgressView.swift */; };
+		200000000000000000000016 /* ZonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000016 /* ZonesView.swift */; };
+		200000000000000000000017 /* QuestCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000017 /* QuestCompleteView.swift */; };
+		200000000000000000000018 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000018 /* SettingsView.swift */; };
+		200000000000000000000019 /* MainGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000019 /* MainGameView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		100000000000000000000001 /* FocusUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		100000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		100000000000000000000003 /* FocusUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusUpApp.swift; sourceTree = "<group>"; };
+		100000000000000000000004 /* CharacterClassModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterClassModel.swift; sourceTree = "<group>"; };
+		100000000000000000000005 /* QuestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestModel.swift; sourceTree = "<group>"; };
+		100000000000000000000006 /* ZoneModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneModel.swift; sourceTree = "<group>"; };
+		100000000000000000000007 /* ShopItemModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopItemModel.swift; sourceTree = "<group>"; };
+		100000000000000000000008 /* PlayerProgressModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerProgressModel.swift; sourceTree = "<group>"; };
+		100000000000000000000009 /* GameContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameContent.swift; sourceTree = "<group>"; };
+		10000000000000000000000A /* SwiftDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataManager.swift; sourceTree = "<group>"; };
+		10000000000000000000000B /* QuestViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestViewModel.swift; sourceTree = "<group>"; };
+		10000000000000000000000C /* PixelUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelUI.swift; sourceTree = "<group>"; };
+		10000000000000000000000D /* ForestPathBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForestPathBackgroundView.swift; sourceTree = "<group>"; };
+		10000000000000000000000E /* PixelCharacterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelCharacterView.swift; sourceTree = "<group>"; };
+		10000000000000000000000F /* PixelEnemyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelEnemyView.swift; sourceTree = "<group>"; };
+		100000000000000000000010 /* RightSideMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightSideMenuView.swift; sourceTree = "<group>"; };
+		100000000000000000000011 /* QuestSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestSelectionView.swift; sourceTree = "<group>"; };
+		100000000000000000000012 /* ShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopView.swift; sourceTree = "<group>"; };
+		100000000000000000000013 /* CharacterCustomizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCustomizationView.swift; sourceTree = "<group>"; };
+		100000000000000000000014 /* InventoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryView.swift; sourceTree = "<group>"; };
+		100000000000000000000015 /* ZoneProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneProgressView.swift; sourceTree = "<group>"; };
+		100000000000000000000016 /* ZonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZonesView.swift; sourceTree = "<group>"; };
+		100000000000000000000017 /* QuestCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestCompleteView.swift; sourceTree = "<group>"; };
+		100000000000000000000018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		100000000000000000000019 /* MainGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainGameView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		600000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		300000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000003 /* FocusUp */,
+				300000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		300000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000001 /* FocusUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		300000000000000000000003 /* FocusUp */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000004 /* App */,
+				300000000000000000000005 /* Models */,
+				300000000000000000000006 /* Persistence */,
+				300000000000000000000007 /* ViewModels */,
+				300000000000000000000008 /* Views */,
+				100000000000000000000002 /* Info.plist */,
+			);
+			path = FocusUp;
+			sourceTree = "<group>";
+		};
+		300000000000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000003 /* FocusUpApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		300000000000000000000005 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000004 /* CharacterClassModel.swift */,
+				100000000000000000000005 /* QuestModel.swift */,
+				100000000000000000000006 /* ZoneModel.swift */,
+				100000000000000000000007 /* ShopItemModel.swift */,
+				100000000000000000000008 /* PlayerProgressModel.swift */,
+				100000000000000000000009 /* GameContent.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		300000000000000000000006 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000000A /* SwiftDataManager.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		300000000000000000000007 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000000B /* QuestViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		300000000000000000000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000019 /* MainGameView.swift */,
+				10000000000000000000000C /* PixelUI.swift */,
+				10000000000000000000000D /* ForestPathBackgroundView.swift */,
+				10000000000000000000000E /* PixelCharacterView.swift */,
+				10000000000000000000000F /* PixelEnemyView.swift */,
+				100000000000000000000010 /* RightSideMenuView.swift */,
+				100000000000000000000011 /* QuestSelectionView.swift */,
+				100000000000000000000012 /* ShopView.swift */,
+				100000000000000000000013 /* CharacterCustomizationView.swift */,
+				100000000000000000000014 /* InventoryView.swift */,
+				100000000000000000000015 /* ZoneProgressView.swift */,
+				100000000000000000000016 /* ZonesView.swift */,
+				100000000000000000000017 /* QuestCompleteView.swift */,
+				100000000000000000000018 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		400000000000000000000001 /* FocusUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800000000000000000000002 /* Build configuration list for PBXNativeTarget "FocusUp" */;
+			buildPhases = (
+				600000000000000000000001 /* Sources */,
+				600000000000000000000002 /* Frameworks */,
+				600000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FocusUp;
+			productName = FocusUp;
+			productReference = 100000000000000000000001 /* FocusUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		500000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					400000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 800000000000000000000001 /* Build configuration list for PBXProject "FocusUp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 300000000000000000000001;
+			productRefGroup = 300000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				400000000000000000000001 /* FocusUp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		600000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		600000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				200000000000000000000003 /* FocusUpApp.swift in Sources */,
+				200000000000000000000004 /* CharacterClassModel.swift in Sources */,
+				200000000000000000000005 /* QuestModel.swift in Sources */,
+				200000000000000000000006 /* ZoneModel.swift in Sources */,
+				200000000000000000000007 /* ShopItemModel.swift in Sources */,
+				200000000000000000000008 /* PlayerProgressModel.swift in Sources */,
+				200000000000000000000009 /* GameContent.swift in Sources */,
+				20000000000000000000000A /* SwiftDataManager.swift in Sources */,
+				20000000000000000000000B /* QuestViewModel.swift in Sources */,
+				20000000000000000000000C /* PixelUI.swift in Sources */,
+				20000000000000000000000D /* ForestPathBackgroundView.swift in Sources */,
+				20000000000000000000000E /* PixelCharacterView.swift in Sources */,
+				20000000000000000000000F /* PixelEnemyView.swift in Sources */,
+				200000000000000000000010 /* RightSideMenuView.swift in Sources */,
+				200000000000000000000011 /* QuestSelectionView.swift in Sources */,
+				200000000000000000000012 /* ShopView.swift in Sources */,
+				200000000000000000000013 /* CharacterCustomizationView.swift in Sources */,
+				200000000000000000000014 /* InventoryView.swift in Sources */,
+				200000000000000000000015 /* ZoneProgressView.swift in Sources */,
+				200000000000000000000016 /* ZonesView.swift in Sources */,
+				200000000000000000000017 /* QuestCompleteView.swift in Sources */,
+				200000000000000000000018 /* SettingsView.swift in Sources */,
+				200000000000000000000019 /* MainGameView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		700000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		700000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		700000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusUp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andyho.focusup;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		700000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusUp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andyho.focusup;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		800000000000000000000001 /* Build configuration list for PBXProject "FocusUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000001 /* Debug */,
+				700000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		800000000000000000000002 /* Build configuration list for PBXNativeTarget "FocusUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000003 /* Debug */,
+				700000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 500000000000000000000001 /* Project object */;
+}

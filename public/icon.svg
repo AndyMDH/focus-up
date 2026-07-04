@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Focus Up icon">
+  <rect width="128" height="128" fill="#334f3b"/>
+  <rect x="24" y="76" width="80" height="16" fill="#f5c057"/>
+  <rect x="32" y="52" width="64" height="32" fill="#d7f0cc"/>
+  <rect x="40" y="44" width="48" height="16" fill="#fff5d7"/>
+  <rect x="48" y="60" width="8" height="8" fill="#25352b"/>
+  <rect x="72" y="60" width="8" height="8" fill="#25352b"/>
+  <rect x="56" y="76" width="16" height="8" fill="#e88976"/>
+  <rect x="56" y="24" width="16" height="24" fill="#8ccf79"/>
+  <rect x="72" y="32" width="24" height="8" fill="#8ccf79"/>
+</svg>

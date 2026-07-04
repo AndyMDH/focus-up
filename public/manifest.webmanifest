@@ -1,0 +1,17 @@
+{
+  "name": "Focus Up",
+  "short_name": "Focus Up",
+  "description": "A cozy fantasy focus timer with an evolving pixel companion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f3df",
+  "theme_color": "#334f3b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
