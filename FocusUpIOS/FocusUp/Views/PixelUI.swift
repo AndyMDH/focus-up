@@ -42,19 +42,20 @@ struct PixelPanel<Content: View>: View {
         content
             .padding(12)
             .background(
-                ZStack(alignment: .bottomTrailing) {
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(shadow)
-                        .offset(x: 4, y: 4)
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(fill)
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(border, lineWidth: 3)
-                    RoundedRectangle(cornerRadius: 3)
-                        .stroke(Color.white.opacity(0.25), lineWidth: 1)
-                        .padding(4)
-                }
+                PixelFrameBackground(fill: fill, border: border, shadow: shadow, shadowOffset: 4, lineWidth: 3)
             )
+    }
+}
+
+struct RPGPanelView<Content: View>: View {
+    let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        PixelPanel(fill: Color.pixelParchment, content: { content })
     }
 }
 
@@ -73,21 +74,14 @@ struct PixelButtonStyle: ButtonStyle {
             .padding(.vertical, 10)
             .frame(minHeight: 44)
             .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(Color.pixelShadow)
-                        .offset(x: 3, y: 3)
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(configuration.isPressed ? fill.opacity(0.72) : fill)
-                    RoundedRectangle(cornerRadius: 5)
-                        .stroke(Color.pixelInk, lineWidth: 3)
-                    Rectangle()
-                        .fill(Color.white.opacity(configuration.isPressed ? 0.04 : 0.16))
-                        .frame(height: 5)
-                        .padding(.horizontal, 6)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                        .padding(.top, 5)
-                }
+                PixelFrameBackground(
+                    fill: configuration.isPressed ? fill.opacity(0.72) : fill,
+                    border: Color.pixelInk,
+                    shadow: Color.pixelShadow,
+                    shadowOffset: 3,
+                    lineWidth: 3,
+                    highlightOpacity: configuration.isPressed ? 0.04 : 0.16
+                )
             )
             .offset(y: configuration.isPressed ? 2 : 0)
     }
@@ -103,15 +97,14 @@ struct PixelIconButtonStyle: ButtonStyle {
             .foregroundStyle(Color.pixelInk)
             .frame(width: 46, height: 46)
             .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(Color.pixelShadow)
-                        .offset(x: 3, y: 3)
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(isActive ? Color.pixelGold : fill)
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(Color.pixelInk, lineWidth: 3)
-                }
+                PixelFrameBackground(
+                    fill: isActive ? Color.pixelGold : fill,
+                    border: Color.pixelInk,
+                    shadow: Color.pixelShadow,
+                    shadowOffset: 3,
+                    lineWidth: 3,
+                    highlightOpacity: isActive ? 0.20 : 0.12
+                )
             )
             .offset(y: configuration.isPressed ? 2 : 0)
     }
@@ -128,9 +121,9 @@ struct PixelProgressBar: View {
             let clamped = min(max(value, 0), 1)
 
             ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: 4)
+                Rectangle()
                     .fill(background)
-                RoundedRectangle(cornerRadius: 3)
+                Rectangle()
                     .fill(fill)
                     .frame(width: max(0, proxy.size.width * clamped))
                 HStack(spacing: 5) {
@@ -141,7 +134,7 @@ struct PixelProgressBar: View {
                     }
                 }
                 .padding(.leading, 6)
-                RoundedRectangle(cornerRadius: 4)
+                Rectangle()
                     .stroke(Color.pixelInk, lineWidth: 3)
             }
         }
@@ -175,9 +168,7 @@ struct PixelStatPill: View {
         .padding(.horizontal, 9)
         .padding(.vertical, 7)
         .background(
-            RoundedRectangle(cornerRadius: 6)
-                .fill(fill)
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.pixelInk, lineWidth: 2))
+            PixelFrameBackground(fill: fill, border: Color.pixelInk, shadow: Color.pixelShadow.opacity(0.55), shadowOffset: 2, lineWidth: 2, highlightOpacity: 0.12)
         )
     }
 }
@@ -223,9 +214,58 @@ struct PixelTag: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .background(
-                RoundedRectangle(cornerRadius: 4)
+                PixelFrameBackground(fill: fill, border: Color.pixelInk, shadow: Color.pixelShadow.opacity(0.4), shadowOffset: 2, lineWidth: 2, highlightOpacity: 0.12)
+            )
+    }
+}
+
+struct PixelFrameBackground: View {
+    let fill: Color
+    let border: Color
+    let shadow: Color
+    var shadowOffset: CGFloat = 4
+    var lineWidth: CGFloat = 3
+    var highlightOpacity: Double = 0.18
+
+    var body: some View {
+        GeometryReader { proxy in
+            let corner = min(max(lineWidth * 2, 4), min(proxy.size.width, proxy.size.height) * 0.18)
+
+            ZStack(alignment: .topLeading) {
+                Rectangle()
+                    .fill(shadow)
+                    .offset(x: shadowOffset, y: shadowOffset)
+                Rectangle()
                     .fill(fill)
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.pixelInk, lineWidth: 2))
+                Rectangle()
+                    .stroke(border, lineWidth: lineWidth)
+                Rectangle()
+                    .fill(Color.white.opacity(highlightOpacity))
+                    .frame(height: max(3, lineWidth + 2))
+                    .padding(.horizontal, corner)
+                    .padding(.top, lineWidth + 2)
+
+                cornerBlock(corner)
+                    .position(x: corner / 2, y: corner / 2)
+                cornerBlock(corner)
+                    .position(x: proxy.size.width - corner / 2, y: corner / 2)
+                cornerBlock(corner)
+                    .position(x: corner / 2, y: proxy.size.height - corner / 2)
+                cornerBlock(corner)
+                    .position(x: proxy.size.width - corner / 2, y: proxy.size.height - corner / 2)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func cornerBlock(_ size: CGFloat) -> some View {
+        Rectangle()
+            .fill(border)
+            .frame(width: size, height: size)
+            .overlay(
+                Rectangle()
+                    .fill(fill)
+                    .padding(lineWidth)
             )
     }
 }

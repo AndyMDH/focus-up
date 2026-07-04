@@ -178,9 +178,9 @@ struct MainGameView: View {
                     isWalking: true,
                     isReacting: !questViewModel.enemies.isEmpty,
                     jumpTrigger: jumpTrigger,
-                    size: min(224, proxy.size.width * 0.58)
+                    size: min(176, proxy.size.width * 0.46)
                 )
-                .position(x: proxy.size.width * 0.42, y: proxy.size.height * 0.66)
+                .position(x: proxy.size.width * 0.54, y: proxy.size.height * 0.66)
             }
             .animation(.spring(response: 0.36, dampingFraction: 0.78), value: questViewModel.enemies)
         }

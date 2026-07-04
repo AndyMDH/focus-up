@@ -51,9 +51,14 @@ struct RightSideMenuView: View {
         .padding(.vertical, 10)
         .padding(.horizontal, 7)
         .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(Color.pixelInk.opacity(0.22))
-                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.pixelInk.opacity(0.24), lineWidth: 2))
+            PixelFrameBackground(
+                fill: Color(hex: 0x5D432E).opacity(0.72),
+                border: Color.pixelInk,
+                shadow: Color.pixelShadow.opacity(0.42),
+                shadowOffset: 3,
+                lineWidth: 2,
+                highlightOpacity: 0.08
+            )
         )
     }
 }
