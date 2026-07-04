@@ -1,5 +1,26 @@
 import SwiftUI
 
+enum CharacterBodyStyle: String, CaseIterable, Codable, Identifiable {
+    case boy
+    case girl
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .boy: "Boy"
+        case .girl: "Girl"
+        }
+    }
+
+    var iconName: String {
+        switch self {
+        case .boy: "figure.stand"
+        case .girl: "figure.dress.line.vertical.figure"
+        }
+    }
+}
+
 enum CharacterClassModel: String, CaseIterable, Codable, Identifiable {
     case mage
     case rogue

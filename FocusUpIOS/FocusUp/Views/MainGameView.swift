@@ -10,6 +10,7 @@ struct MainGameView: View {
     @State private var selectedMenu: GameMenu?
     @State private var completedReward: QuestReward?
     @State private var showingEarlyEndNotice = false
+    @State private var jumpTrigger = 0
 
     private var progress: PlayerProgressModel? {
         progressRecords.first
@@ -26,6 +27,10 @@ struct MainGameView: View {
 
     private var selectedClass: CharacterClassModel {
         progress?.selectedCharacterClass ?? .mage
+    }
+
+    private var selectedBodyStyle: CharacterBodyStyle {
+        progress?.selectedBodyStyle ?? .boy
     }
 
     private var equippedBackground: ShopItemModel? {
@@ -62,6 +67,7 @@ struct MainGameView: View {
             QuestCompleteView(
                 reward: reward,
                 characterClass: selectedClass,
+                bodyStyle: selectedBodyStyle,
                 equippedItems: equippedItems,
                 onContinue: {
                     completedReward = nil
@@ -113,6 +119,12 @@ struct MainGameView: View {
                 starterOverlay(progress: progress)
             }
         }
+        .contentShape(Rectangle())
+        .simultaneousGesture(
+            TapGesture().onEnded {
+                jumpTrigger &+= 1
+            }
+        )
     }
 
     private func topHud(progress: PlayerProgressModel) -> some View {
@@ -161,9 +173,11 @@ struct MainGameView: View {
 
                 PixelCharacterView(
                     characterClass: selectedClass,
+                    bodyStyle: selectedBodyStyle,
                     equippedItems: equippedItems,
-                    isWalking: questViewModel.isRunning,
+                    isWalking: true,
                     isReacting: !questViewModel.enemies.isEmpty,
+                    jumpTrigger: jumpTrigger,
                     size: min(224, proxy.size.width * 0.58)
                 )
                 .position(x: proxy.size.width * 0.42, y: proxy.size.height * 0.66)
@@ -248,6 +262,8 @@ struct MainGameView: View {
                         .foregroundStyle(Color.pixelInk)
                         .multilineTextAlignment(.center)
 
+                    bodyStylePicker(progress: progress)
+
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ForEach(CharacterClassModel.allCases) { characterClass in
                             Button {
@@ -258,6 +274,7 @@ struct MainGameView: View {
                                 VStack(spacing: 7) {
                                     PixelCharacterView(
                                         characterClass: characterClass,
+                                        bodyStyle: progress.selectedBodyStyle,
                                         equippedItems: equippedItems,
                                         isWalking: true,
                                         isReacting: false,
@@ -274,6 +291,29 @@ struct MainGameView: View {
                 }
             }
             .padding(18)
+        }
+    }
+
+    private func bodyStylePicker(progress: PlayerProgressModel) -> some View {
+        HStack(spacing: 8) {
+            ForEach(CharacterBodyStyle.allCases) { bodyStyle in
+                Button {
+                    progress.selectedBodyStyle = bodyStyle
+                    progress.lastUpdatedAt = .now
+                    try? modelContext.save()
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: bodyStyle.iconName)
+                        Text(bodyStyle.title)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(
+                    PixelButtonStyle(
+                        fill: progress.selectedBodyStyle == bodyStyle ? Color.pixelGold : Color.pixelParchment
+                    )
+                )
+            }
         }
     }
 

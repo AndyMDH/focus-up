@@ -12,6 +12,10 @@ struct CharacterCustomizationView: View {
         progress.selectedCharacterClass ?? .mage
     }
 
+    private var selectedBodyStyle: CharacterBodyStyle {
+        progress.selectedBodyStyle
+    }
+
     private var equippedItems: [ShopItemModel] {
         items.filter(\.isEquipped)
     }
@@ -24,14 +28,41 @@ struct CharacterCustomizationView: View {
                         VStack(spacing: 12) {
                             PixelCharacterView(
                                 characterClass: selectedClass,
+                                bodyStyle: selectedBodyStyle,
                                 equippedItems: equippedItems,
                                 isWalking: true,
                                 isReacting: false,
-                                size: 170
+                                size: 198
                             )
 
                             PixelHeaderText(selectedClass.title, subtitle: selectedClass.subtitle)
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+
+                    PixelPanel {
+                        VStack(alignment: .leading, spacing: 10) {
+                            PixelHeaderText("Character")
+                            HStack(spacing: 8) {
+                                ForEach(CharacterBodyStyle.allCases) { bodyStyle in
+                                    Button {
+                                        progress.selectedBodyStyle = bodyStyle
+                                        progress.lastUpdatedAt = .now
+                                        try? modelContext.save()
+                                    } label: {
+                                        HStack(spacing: 6) {
+                                            Image(systemName: bodyStyle.iconName)
+                                            Text(bodyStyle.title)
+                                        }
+                                        .frame(maxWidth: .infinity)
+                                    }
+                                    .buttonStyle(
+                                        PixelButtonStyle(
+                                            fill: selectedBodyStyle == bodyStyle ? Color.pixelGold : Color.pixelParchment
+                                        )
+                                    )
+                                }
+                            }
                         }
                     }
 

@@ -8,6 +8,7 @@ final class PlayerProgressModel {
     var completedQuests: Int
     var totalFocusMinutes: Int
     var selectedCharacterClassRaw: String
+    var selectedBodyStyleRaw: String = CharacterBodyStyle.boy.rawValue
     var currentZoneID: String
     var currentZoneProgress: Int
     var soundEnabled: Bool
@@ -20,6 +21,7 @@ final class PlayerProgressModel {
         completedQuests: Int = 0,
         totalFocusMinutes: Int = 0,
         selectedCharacterClassRaw: String = "",
+        selectedBodyStyleRaw: String = CharacterBodyStyle.boy.rawValue,
         currentZoneID: String = "forest-path",
         currentZoneProgress: Int = 0,
         soundEnabled: Bool = true,
@@ -31,6 +33,7 @@ final class PlayerProgressModel {
         self.completedQuests = completedQuests
         self.totalFocusMinutes = totalFocusMinutes
         self.selectedCharacterClassRaw = selectedCharacterClassRaw
+        self.selectedBodyStyleRaw = selectedBodyStyleRaw
         self.currentZoneID = currentZoneID
         self.currentZoneProgress = currentZoneProgress
         self.soundEnabled = soundEnabled
@@ -41,5 +44,10 @@ final class PlayerProgressModel {
     var selectedCharacterClass: CharacterClassModel? {
         get { CharacterClassModel(rawValue: selectedCharacterClassRaw) }
         set { selectedCharacterClassRaw = newValue?.rawValue ?? "" }
+    }
+
+    var selectedBodyStyle: CharacterBodyStyle {
+        get { CharacterBodyStyle(rawValue: selectedBodyStyleRaw) ?? .boy }
+        set { selectedBodyStyleRaw = newValue.rawValue }
     }
 }

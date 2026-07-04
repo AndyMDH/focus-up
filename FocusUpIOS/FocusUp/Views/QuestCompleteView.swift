@@ -3,6 +3,7 @@ import SwiftUI
 struct QuestCompleteView: View {
     let reward: QuestReward
     let characterClass: CharacterClassModel
+    let bodyStyle: CharacterBodyStyle
     let equippedItems: [ShopItemModel]
     let onContinue: () -> Void
 
@@ -27,6 +28,7 @@ struct QuestCompleteView: View {
 
                         PixelCharacterView(
                             characterClass: characterClass,
+                            bodyStyle: bodyStyle,
                             equippedItems: equippedItems,
                             isWalking: true,
                             isReacting: false,

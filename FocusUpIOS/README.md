@@ -20,12 +20,14 @@ This project uses SwiftData, so the deployment target is iOS 17.
 - `Views/MainGameView.swift` composes the main forest scene, HUD, right-side menu, quest controls, reward application, and zone unlocking.
 - `Views/Pixel*.swift` files provide placeholder pixel-art characters, enemies, panels, buttons, progress bars, and the forest path.
 - Shop, inventory, zones, character selection, settings, quest selection, and completion screens are split into dedicated SwiftUI views.
+- The main character uses a denser 48-cell placeholder sprite, a looping walk cycle, tap-to-jump interaction, and boy/girl body style selection.
 
 ## SwiftData
 
 SwiftData stores:
 
 - Player coins, selected starter class, completed quest count, total focus minutes, current zone, and sound setting.
+- Selected boy/girl body style.
 - Zone unlock state and progress.
 - Shop item ownership and equipped state.
 
